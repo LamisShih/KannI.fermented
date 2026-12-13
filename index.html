@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>時光發酵所｜酵憶 KannI — 台灣發酵食文化特展 3D 策展模擬器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { theme: { extend: { colors: {"slate": {"50": "#f4f5f5", "100": "#e7e9e9", "200": "#d2d5d6", "300": "#b7bcbd", "400": "#959c9d", "500": "#6f797b", "600": "#61696b", "700": "#494f50", "800": "#333738", "900": "#242828", "950": "#161818"}, "gray": {"50": "#f4f5f5", "100": "#e7e9e9", "200": "#d2d5d6", "300": "#b7bcbd", "400": "#959c9d", "500": "#6f797b", "600": "#61696b", "700": "#494f50", "800": "#333738", "900": "#242828", "950": "#161818"}, "stone": {"50": "#f4f5f5", "100": "#e7e9e9", "200": "#d2d5d6", "300": "#b7bcbd", "400": "#959c9d", "500": "#6f797b", "600": "#61696b", "700": "#494f50", "800": "#333738", "900": "#242828", "950": "#161818"}, "emerald": {"50": "#effafb", "100": "#dbf3f5", "200": "#bbe8ed", "300": "#92dbe2", "400": "#5ec9d4", "500": "#02aabb", "600": "#0eaebe", "700": "#028a97", "800": "#01606a", "900": "#01454c", "950": "#00292d"}, "green": {"50": "#effafb", "100": "#dbf3f5", "200": "#bbe8ed", "300": "#92dbe2", "400": "#5ec9d4", "500": "#02aabb", "600": "#0eaebe", "700": "#028a97", "800": "#01606a", "900": "#01454c", "950": "#00292d"}, "teal": {"50": "#effafb", "100": "#dbf3f5", "200": "#bbe8ed", "300": "#92dbe2", "400": "#5ec9d4", "500": "#02aabb", "600": "#0eaebe", "700": "#028a97", "800": "#01606a", "900": "#01454c", "950": "#00292d"}, "cyan": {"50": "#effafb", "100": "#dbf3f5", "200": "#bbe8ed", "300": "#92dbe2", "400": "#5ec9d4", "500": "#02aabb", "600": "#0eaebe", "700": "#028a97", "800": "#01606a", "900": "#01454c", "950": "#00292d"}, "sky": {"50": "#effafb", "100": "#dbf3f5", "200": "#bbe8ed", "300": "#92dbe2", "400": "#5ec9d4", "500": "#02aabb", "600": "#0eaebe", "700": "#028a97", "800": "#01606a", "900": "#01454c", "950": "#00292d"}, "blue": {"50": "#effafb", "100": "#dbf3f5", "200": "#bbe8ed", "300": "#92dbe2", "400": "#5ec9d4", "500": "#02aabb", "600": "#0eaebe", "700": "#028a97", "800": "#01606a", "900": "#01454c", "950": "#00292d"}, "amber": {"50": "#fbf4ee", "100": "#f7e6d9", "200": "#f0cfb8", "300": "#e6b38e", "400": "#db8e57", "500": "#d27430", "600": "#a65c26", "700": "#7d451c", "800": "#573014", "900": "#3e220e", "950": "#251509"}, "yellow": {"50": "#fef2ec", "100": "#fde2d3", "200": "#fbc9ac", "300": "#ddb097", "400": "#b6917c", "500": "#fbc8ab", "600": "#796153", "700": "#5b493e", "800": "#40332b", "900": "#2e241f", "950": "#1b1613"}, "orange": {"50": "#fbf4ee", "100": "#f7e6d9", "200": "#f0cfb8", "300": "#e6b38e", "400": "#db8e57", "500": "#d27430", "600": "#a65c26", "700": "#7d451c", "800": "#573014", "900": "#3e220e", "950": "#251509"}, "red": {"50": "#f9f3f1", "100": "#f1e4df", "200": "#e4ccc3", "300": "#d4aea0", "400": "#bf8773", "500": "#a6573b", "600": "#974f35", "700": "#713b28", "800": "#4f291c", "900": "#381e14", "950": "#22120c"}, "rose": {"50": "#f9f3f1", "100": "#f1e4df", "200": "#e4ccc3", "300": "#d4aea0", "400": "#bf8773", "500": "#a6573b", "600": "#974f35", "700": "#713b28", "800": "#4f291c", "900": "#381e14", "950": "#22120c"}, "purple": {"50": "#f9f3f1", "100": "#f1e4df", "200": "#e4ccc3", "300": "#d4aea0", "400": "#bf8773", "500": "#a6573b", "600": "#974f35", "700": "#713b28", "800": "#4f291c", "900": "#381e14", "950": "#22120c"}} } } };</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+    <!-- Three.js 與 OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="text-slate-100">
+
+    <!-- 3D 渲染畫布容器 -->
+    <div id="canvas-container"></div>
+
+    <!-- 頂部品牌標題與全景視角列 -->
+    <header class="fixed top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none z-20">
+        <!-- 品牌卡片 -->
+        <div class="bg-slate-900/90 backdrop-blur-md border border-[#a6573b]/60 rounded-2xl px-4 py-2.5 shadow-xl pointer-events-auto flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-[#a6573b] border border-[#fbc8ab]/50 flex items-center justify-center text-[#fef6f1] font-serif font-black text-lg shadow-inner">
+                酵
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="text-sm sm:text-base font-bold tracking-wide text-[#fef6f1]">時光發酵所</h1>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-[#d27430]/25 text-[#fbc8ab] border border-[#d27430]/40 font-medium">酵憶 KannI</span>
+                </div>
+                <p class="text-[11px] text-slate-300">台灣發酵食文化特展 ｜ 1:1 建築空間 (51.71m × 34.43m)</p>
+            </div>
+        </div>
+
+        <!-- 全局視角、發酵生命值與企劃彈窗按鈕群 -->
+        <div class="bg-slate-900/90 backdrop-blur-md border border-slate-700/80 rounded-2xl p-1.5 shadow-xl pointer-events-auto flex flex-wrap items-center gap-1.5">
+            <!-- 玩家發酵生命值 (HP) 狀態徽章 -->
+            <div id="header-hp-badge" onclick="startA2HarvestGame()" title="點擊前往 A2 拿起竹籃採收蔬菜，強化發酵生命值！"
+                class="cursor-pointer px-3 py-1.5 text-xs font-bold rounded-xl bg-emerald-950/90 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/50 flex items-center gap-1.5 transition shadow-sm">
+                <span>❤️ 發酵生命力</span>
+                <span id="header-hp-val" class="font-mono text-white bg-emerald-600/50 px-1.5 py-0.5 rounded">100 HP</span>
+                <span id="header-hp-title" class="text-[10px] text-amber-300 hidden sm:inline">初階芽菌</span>
+            </div>
+            <button onclick="toggleVisitorMode()" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-[#02aabb] text-white">走進展場</button>
+            <button onclick="setGlobalView('iso')" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#a6573b] hover:bg-[#d27430] text-white transition shadow-sm">
+                等角鳥瞰
+            </button>
+            <button onclick="setGlobalView('top')" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+                2D 平面俯視
+            </button>
+            <button onclick="setGlobalView('entrance')" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+                入口迎賓視角
+            </button>
+            <button onclick="toggleCatalogModal(true)" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#02aabb]/20 hover:bg-[#02aabb]/35 text-[#96dce3] border border-[#02aabb]/50 transition">
+                策展理念＆選物總表
+            </button>
+        </div>
+    </header>
+
+    <!-- 左側控制面板（支援整組向左緣滑出收合，收合後僅留右緣小三角） -->
+    <aside id="left-drawer-wrapper" class="fixed left-0 top-20 bottom-3 flex items-start pointer-events-none z-20">
+        <!-- 主面板本體 -->
+        <div class="w-80 max-w-[calc(100vw-2.2rem)] h-full pl-3 flex flex-col gap-2.5 pointer-events-none">
+            
+            <!-- 1. 互動裝置即時測試區 -->
+            <div class="bg-slate-900/92 backdrop-blur-md border border-[#d27430]/50 rounded-2xl p-3 shadow-xl pointer-events-auto">
+                <div class="text-xs font-bold text-[#fbc8ab] mb-2 flex items-center justify-between">
+                    <span>🎛️ 互動裝置即時測試</span>
+                    <span class="text-[10px] text-slate-400 font-normal">亦可直接點擊 3D 展件</span>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5">
+                    <button id="btn-toggle-a1-doors" onclick="testToggleA1Doors()" class="w-full text-left px-2.5 py-1.5 text-[11px] font-semibold rounded-xl bg-slate-800 hover:bg-[#a6573b] text-slate-100 border border-slate-700 transition flex items-center justify-between">
+                        <span>🚪 A1 打開／關上全部節氣小門</span>
+                        <span id="a1-door-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 text-amber-300">已關上</span>
+                    </button>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button onclick="testCycleWeather()" class="px-2 py-1.5 text-[11px] font-semibold rounded-xl bg-slate-800 hover:bg-[#02aabb] text-slate-100 border border-slate-700 transition truncate" title="切換 A6-2 / A7-2 二十四節氣天氣">
+                            🌦️ 切換節氣天氣
+                        </button>
+                        <button onclick="testTriggerBloom()" class="px-2 py-1.5 text-[11px] font-semibold rounded-xl bg-slate-800 hover:bg-emerald-600 text-slate-100 border border-slate-700 transition truncate" title="觸發牆面與地板開花結果">
+                            🌸 牆面＆地板開花
+                        </button>
+                    </div>
+                    <button onclick="startA2HarvestGame()" class="w-full text-left px-2.5 py-1.5 text-[11px] font-semibold rounded-xl bg-gradient-to-r from-[#d27430]/90 to-emerald-700/90 hover:brightness-110 text-white border border-amber-400/50 transition flex items-center justify-between shadow-sm">
+                        <span>🧺 A2 拿起竹籃開始採收遊戲</span>
+                        <span id="a2-game-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-950/70 text-amber-300">25s 體感</span>
+                    </button>
+                    <button onclick="openA72PuzzleModal()" class="w-full text-left px-2.5 py-1.5 text-[11px] font-semibold rounded-xl bg-gradient-to-r from-[#a6573b] to-[#02aabb] hover:brightness-110 text-white border border-[#fbc8ab]/50 transition flex items-center justify-between shadow-sm">
+                        <span>🧩 A7-2 節氣壓克力疊影拼圖測驗</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-950/70 text-[#fbc8ab]">選4張疊拼</span>
+                    </button>
+                    <button onclick="startB2RadishBarrageGame()" class="w-full text-left px-2.5 py-1.5 text-[11px] font-semibold rounded-xl bg-gradient-to-r from-emerald-700 via-teal-700 to-cyan-700 hover:brightness-110 text-white border border-emerald-300/50 transition flex items-center justify-between shadow-sm">
+                        <span>🚀 B2 開蘿蔔飛船攻擊壞菌彈幕</span>
+                        <span id="b2-game-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-950/70 text-emerald-300">3人同玩</span>
+                    </button>
+                    <button onclick="startAB12CookingGame()" class="w-full text-left px-2.5 py-1.5 text-[11px] font-semibold rounded-xl bg-gradient-to-r from-amber-700 to-[#a6573b] hover:brightness-110 text-white border border-amber-300/50 transition flex items-center justify-between shadow-sm">
+                        <span>🍲 AB1-2 古早味灶台料理遊戲</span>
+                        <span id="ab12-game-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-950/70 text-amber-300">拿器具製作</span>
+                    </button>
+                    <button onclick="testA2Interactive()" class="w-full text-left px-2.5 py-1.5 text-[11px] font-semibold rounded-xl bg-slate-800 hover:bg-[#d27430] text-slate-100 border border-slate-700 transition flex items-center justify-between">
+                        <span>🧺 A2 竹籃＆數位節氣發酵互動</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-950 text-amber-300">點擊探索</span>
+                    </button>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button onclick="testB3Mycelium()" class="px-2 py-1.5 text-[11px] font-semibold rounded-xl bg-slate-800 hover:bg-amber-600 text-slate-100 border border-slate-700 transition truncate" title="觸發 B3 菌種牆菌絲蔓延">
+                            🧬 B3 菌絲生長
+                        </button>
+                        <button onclick="testB4B5Smell()" class="px-2 py-1.5 text-[11px] font-semibold rounded-xl bg-slate-800 hover:bg-[#d27430] text-slate-100 border border-slate-700 transition truncate" title="按壓 B5-1、B6-1、C5 的氣囊聞香">
+                            👃 台灣發酵聞香瓶
+                        </button>
+                    </div>
+                    <button onclick="testC2BattleBurst()" class="w-full text-left px-2.5 py-1.5 text-[11px] font-semibold rounded-xl bg-slate-800 hover:bg-[#02aabb] text-slate-100 border border-slate-700 transition flex items-center justify-between">
+                        <span>⚔️ C2 投入我的菌</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-950 text-[#96dce3]">10 秒分勝負</span>
+                    </button>
+                    <button onclick="openC1SketchModal()" class="w-full text-left px-2.5 py-1.5 text-[11px] font-semibold rounded-xl bg-slate-800 hover:bg-emerald-600 text-slate-100 border border-slate-700 transition flex items-center justify-between">
+                        <span>🎨 C1 畫菌投入 C2</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300">數位繪畫牆</span>
+                    </button>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button onclick="takeA71Postcard()" class="px-2 py-1.5 text-[11px] font-semibold rounded-xl bg-slate-800 hover:bg-[#a6573b] text-slate-100 border border-slate-700 transition truncate" title="在 A7-1 角落 DM 架拿取展覽 DM 與明信片">
+                            📩 領集章明信片
+                        </button>
+                        <button onclick="stampAtAB11()" class="px-2 py-1.5 text-[11px] font-semibold rounded-xl bg-slate-800 hover:bg-rose-700 text-slate-100 border border-slate-700 transition truncate" title="在 A 區蓋章台蓋章">
+                            💮 A 區蓋章
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 牆面正視角切換 (人眼高度 1.72m 站立正對牆面) -->
+            <div class="bg-slate-900/92 backdrop-blur-md border border-slate-700/80 rounded-2xl p-3 shadow-xl pointer-events-auto flex flex-col min-h-0 flex-1">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="text-xs font-bold text-amber-300">👁️ 牆面正視角切換 (人眼 1.72m)</h2>
+                    <div class="flex items-center gap-2 text-[10px] text-slate-400">
+                        <label class="flex items-center gap-1 cursor-pointer">
+                            <input type="checkbox" id="toggle-wall-ids" checked class="accent-amber-500 rounded">
+                            <span>牆號</span>
+                        </label>
+                        <label class="flex items-center gap-1 cursor-pointer">
+                            <input type="checkbox" id="toggle-dims" class="accent-indigo-500 rounded">
+                            <span>尺寸</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="overflow-y-auto pr-1 space-y-2.5 flex-1">
+                    <!-- A區 -->
+                    <div>
+                        <div class="text-[10px] font-bold text-[#fbc8ab] mb-1">A 區｜入口＆節氣</div>
+                        <div class="grid grid-cols-4 gap-1">
+                            <button onclick="focusWallView('A1')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#a6573b] text-slate-200 border border-slate-700 transition">A1</button>
+                            <button onclick="focusWallView('A2')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#a6573b] text-slate-200 border border-slate-700 transition">A2</button>
+                            <button onclick="focusWallView('A3')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#a6573b] text-slate-200 border border-slate-700 transition">A3</button>
+                            <button onclick="focusWallView('A4')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#a6573b] text-slate-200 border border-slate-700 transition">A4</button>
+                            <button onclick="focusWallView('A5')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#a6573b] text-slate-200 border border-slate-700 transition">A5</button>
+                            <button onclick="focusWallView('A6-1')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#a6573b] text-slate-200 border border-slate-700 transition">A6-1</button>
+                            <button onclick="focusWallView('A6-2')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#a6573b] text-slate-200 border border-slate-700 transition">A6-2</button>
+                            <button onclick="focusWallView('A7-1')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#a6573b] text-slate-200 border border-slate-700 transition">A7-1</button>
+                            <button onclick="focusWallView('A7-2')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#a6573b] text-slate-200 border border-slate-700 transition">A7-2</button>
+                            <button onclick="focusWallView('AB1-1')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#a6573b] text-slate-200 border border-slate-700 transition">AB1-1</button>
+                            <button onclick="focusWallView('AB1-2')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#a6573b] text-slate-200 border border-slate-700 transition">AB1-2</button>
+                        </div>
+                    </div>
+
+                    <!-- B區 -->
+                    <div>
+                        <div class="text-[10px] font-bold text-emerald-400 mb-1">B 區｜發酵食製作工藝</div>
+                        <div class="grid grid-cols-4 gap-1">
+                            <button onclick="focusWallView('B1')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-emerald-700 text-slate-200 border border-slate-700 transition">B1</button>
+                            <button onclick="focusWallView('B2')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-emerald-700 text-slate-200 border border-slate-700 transition">B2</button>
+                            <button onclick="focusWallView('B3')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-emerald-700 text-slate-200 border border-slate-700 transition">B3</button>
+                            <button onclick="focusWallView('B4')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-emerald-700 text-slate-200 border border-slate-700 transition">B4</button>
+                            <button onclick="focusWallView('B5-1')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-emerald-700 text-slate-200 border border-slate-700 transition">B5-1</button>
+                            <button onclick="focusWallView('B5-2')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-emerald-700 text-slate-200 border border-slate-700 transition">B5-2</button>
+                            <button onclick="focusWallView('B6-1')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-emerald-700 text-slate-200 border border-slate-700 transition">B6-1</button>
+                            <button onclick="focusWallView('B6-2')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-emerald-700 text-slate-200 border border-slate-700 transition">B6-2</button>
+                        </div>
+                    </div>
+
+                    <!-- C區 -->
+                    <div>
+                        <div class="text-[10px] font-bold text-[#96dce3] mb-1">C 區｜發酵生活＆世界風土</div>
+                        <div class="grid grid-cols-4 gap-1">
+                            <button onclick="focusWallView('C1')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#02aabb] text-slate-200 border border-slate-700 transition">C1</button>
+                            <button onclick="focusWallView('C2')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#02aabb] text-slate-200 border border-slate-700 transition">C2</button>
+                            <button onclick="focusWallView('C3-L-1')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#02aabb] text-slate-200 border border-slate-700 transition">C3-L-1</button>
+                            <button onclick="focusWallView('C3-L-2')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#02aabb] text-slate-200 border border-slate-700 transition">C3-L-2</button>
+                            <button onclick="focusWallView('C3-R-1')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#02aabb] text-slate-200 border border-slate-700 transition">C3-R-1</button>
+                            <button onclick="focusWallView('C3-R-2')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#02aabb] text-slate-200 border border-slate-700 transition">C3-R-2</button>
+                            <button onclick="focusWallView('C4-1')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#02aabb] text-slate-200 border border-slate-700 transition">C4-1</button>
+                            <button onclick="focusWallView('C4-2')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#02aabb] text-slate-200 border border-slate-700 transition">C4-2</button>
+                            <button onclick="focusWallView('C5')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#02aabb] text-slate-200 border border-slate-700 transition">C5</button>
+                            <button onclick="focusWallView('C6')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#02aabb] text-slate-200 border border-slate-700 transition">C6</button>
+                        </div>
+                    </div>
+
+                    <!-- D區 -->
+                    <div>
+                        <div class="text-[10px] font-bold text-amber-300 mb-1">D 區｜酵憶 KannI 職人選物</div>
+                        <div class="grid grid-cols-4 gap-1">
+                            <button onclick="focusWallView('D1')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#d27430] text-slate-200 border border-slate-700 transition">D1</button>
+                            <button onclick="focusWallView('D2')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#d27430] text-slate-200 border border-slate-700 transition">D2</button>
+                            <button onclick="focusWallView('D3')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#d27430] text-slate-200 border border-slate-700 transition">D3</button>
+                            <button onclick="focusWallView('D4-1')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#d27430] text-slate-200 border border-slate-700 transition">D4-1</button>
+                            <button onclick="focusWallView('D4-2')" class="px-1.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-[#d27430] text-slate-200 border border-slate-700 transition">D4-2</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 展件導覽與互動說明卡 -->
+            <div id="exhibit-info-card" class="bg-slate-900/95 backdrop-blur-md border border-[#02aabb]/70 rounded-2xl p-3 shadow-xl pointer-events-auto space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#a6573b]/30 text-[#fbc8ab] border border-[#a6573b]/50" id="info-zone">導覽提示</span>
+                    <button onclick="resetExhibitInfo()" class="text-[10px] text-slate-400 hover:text-white px-1.5 py-0.5 rounded bg-slate-800">重置</button>
+                </div>
+                <div class="text-xs font-bold text-white" id="info-title">歡迎來到《時光發酵所》</div>
+                <p class="text-[11px] text-slate-300 leading-relaxed max-h-28 overflow-y-auto" id="info-desc">
+                    所有展牆與中島位置皆已 1:1 固定鎖定。點擊場內任意展品、節氣小門、菌種培養皿、聞味瓶或選物櫃，即可查看導覽故事並觸發互動效果。
+                </p>
+            </div>
+        </div>
+
+        <!-- 右緣突出小三角把手：收合後僅在畫面左緣露出這顆小三角標示 -->
+        <button id="drawer-toggle-btn" onclick="toggleLeftDrawer()" title="展開 / 收合左側控制欄"
+            class="mt-6 w-6 h-14 bg-slate-900/95 hover:bg-[#a6573b] text-[#fbc8ab] hover:text-white border border-l-0 border-[#a6573b]/70 rounded-r-xl shadow-2xl pointer-events-auto flex items-center justify-center transition">
+            <span id="drawer-triangle" class="text-xs font-black">◀</span>
+        </button>
+    </aside>
+
+    <!-- 右下角操作圖例 -->
+    <div class="fixed bottom-3 right-3 bg-slate-900/85 backdrop-blur-md border border-slate-700/70 rounded-2xl px-3.5 py-2.5 shadow-xl pointer-events-auto hidden md:block z-10 text-[11px] text-slate-300">
+        <div class="flex items-center gap-3">
+            <span><b class="text-[#fbc8ab]">左鍵點擊</b>：互動／導覽</span>
+            <span><b class="text-[#96dce3]">左鍵拖曳</b>：旋轉視角</span>
+            <span><b class="text-amber-300">右鍵拖曳</b>：平移</span>
+            <span><b class="text-emerald-300">滾輪</b>：縮放</span>
+        </div>
+    </div>
+
+    <!-- 策展理念與《酵憶 KannI》職人選物總表彈窗 -->
+    <div id="catalog-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-slate-900 border border-[#a6573b]/70 rounded-3xl max-w-3xl w-full max-h-[86vh] overflow-y-auto p-6 shadow-2xl space-y-5">
+            <div class="flex items-start justify-between border-b border-slate-800 pb-4">
+                <div>
+                    <div class="text-xs font-bold tracking-widest text-[#d27430] uppercase">CRAFTED BY TIME ／ 酵憶 KannI</div>
+                    <h2 class="text-xl font-black text-white mt-0.5">《時光發酵所》台灣發酵食文化特展企劃書</h2>
+                </div>
+                <button onclick="toggleCatalogModal(false)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white text-xs font-bold transition">
+                    關閉 ✕
+                </button>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 text-xs leading-relaxed">
+                <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-2">
+                    <h3 class="font-bold text-[#fbc8ab] text-sm">🌱 策展核心理念：昔食（惜食）智慧</h3>
+                    <p class="text-slate-300">
+                        台灣地處高溫高濕的海島，農產在特定節氣集中盛產卻極易腐敗，夏秋又常遇颱風青黃不接。先民順應二十四節氣，以鹽、糖、日曬與陶甕引導微生物發酵，將短暫鮮食轉化為醬油、酸菜、豆腐乳、果醋等保存食，體現「昔食（惜食）」與風土共生的生活哲學。
+                    </p>
+                    <div class="pt-1 text-[11px] text-slate-400">
+                        主辦單位：中興大學 文創系 ｜ 協辦單位：中興大學 創經系 ｜ 贊助單位：文化部 沒有贊助
+                    </div>
+                </div>
+                <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-2">
+                    <h3 class="font-bold text-[#96dce3] text-sm">🏡 當代發酵生活三大提案</h3>
+                    <ul class="space-y-1.5 text-slate-300">
+                        <li><b class="text-white">• 給家人的安心守護：</b>手工限量製作、無添加化學色素與防腐劑，嚴選台灣在地小農契作食材。</li>
+                        <li><b class="text-white">• 10 分鐘料理提案：</b>以鹽麴、辣味噌、老菜脯快速提鮮，忙碌日常也能端出溫潤家常菜。</li>
+                        <li><b class="text-white">• 減脂期的風味推手：</b>以天然發酵胺基酸與有機酸取代高油高鈉醬料，輕盈無負擔。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-amber-300 text-sm mb-2.5">🫙 D 區《酵憶 KannI》職人限量選物清單</h3>
+                <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                    <div class="bg-slate-800/90 border border-[#a6573b]/50 rounded-2xl p-3.5 flex justify-between items-start gap-3">
+                        <div>
+                            <div class="font-bold text-white text-sm">蒜語麴（蒜頭鹽麴）</div>
+                            <p class="text-slate-300 mt-1">嚴選雲林飽滿蒜頭與台灣蓬萊米麴低溫熟成，溫潤蒜香取代味精，醃肉炒菜一匙搞定。</p>
+                        </div>
+                        <span class="font-mono font-bold text-[#fbc8ab] bg-[#a6573b]/40 px-2.5 py-1 rounded-lg shrink-0">NT$ 280</span>
+                    </div>
+                    <div class="bg-slate-800/90 border border-[#02aabb]/50 rounded-2xl p-3.5 flex justify-between items-start gap-3">
+                        <div>
+                            <div class="font-bold text-white text-sm">時光活茶（康普茶）</div>
+                            <p class="text-slate-300 mt-1">台灣高山茶湯接種紅茶菌（SCOBY）雙重發酵，微氣泡果酸清爽解膩、呵護消化道。</p>
+                        </div>
+                        <span class="font-mono font-bold text-[#96dce3] bg-[#02aabb]/30 px-2.5 py-1 rounded-lg shrink-0">NT$ 160</span>
+                    </div>
+                    <div class="bg-slate-800/90 border border-[#d27430]/50 rounded-2xl p-3.5 flex justify-between items-start gap-3">
+                        <div>
+                            <div class="font-bold text-white text-sm">鳳韻噌（鳳梨辣味噌）</div>
+                            <p class="text-slate-300 mt-1">屏東金鑽鳳梨果甜融合非基改黃豆米麴味噌與朝天椒微辛，拌麵、沾蔬食與燒烤絕配。</p>
+                        </div>
+                        <span class="font-mono font-bold text-amber-300 bg-[#d27430]/30 px-2.5 py-1 rounded-lg shrink-0">NT$ 320</span>
+                    </div>
+                    <div class="bg-slate-800/90 border border-rose-500/40 rounded-2xl p-3.5 flex justify-between items-start gap-3">
+                        <div>
+                            <div class="font-bold text-white text-sm">淬時肉（古法臘肉）</div>
+                            <p class="text-slate-300 mt-1">台灣黑豬五花以古法壺底蔭油、高粱與天然辛香料醃漬風乾，油脂晶瑩、鹹香回甘。</p>
+                        </div>
+                        <span class="font-mono font-bold text-rose-300 bg-rose-500/20 px-2.5 py-1 rounded-lg shrink-0">NT$ 450</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- C1 數位繪畫牆：彩繪專屬菌並投入 C2 PK 互動彈窗 -->
+    <div id="c1-sketch-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-slate-900 border border-[#02aabb]/70 rounded-3xl max-w-2xl w-full p-5 shadow-2xl space-y-4">
+            <div class="flex items-start justify-between border-b border-slate-800 pb-3">
+                <div>
+                    <div class="text-xs font-bold tracking-widest text-[#96dce3]">C1 互動數位繪畫牆 × C2 戰場即時連動</div>
+                    <h2 class="text-lg font-black text-white mt-0.5">🎨 畫出你的菌，投入 C2 加入 PK！</h2>
+                </div>
+                <button onclick="closeC1SketchModal()" class="px-3 py-1 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white text-xs font-bold transition">
+                    關閉 ✕
+                </button>
+            </div>
+
+            <div class="grid sm:grid-cols-[1fr_200px] gap-4 items-start">
+                <!-- 繪圖畫布 -->
+                <div class="bg-slate-950 border-2 border-[#02aabb]/50 rounded-2xl p-2 flex flex-col items-center">
+                    <canvas id="c1-draw-pad" width="380" height="320" class="rounded-xl bg-[#161819] cursor-crosshair touch-none w-full h-auto"></canvas>
+                    <div class="text-[11px] text-slate-400 mt-1.5">在畫布上自由勾勒菌體外型、鞭毛與表情（同步投影於 C1 牆面）</div>
+                </div>
+
+                <!-- 畫筆工具與菌名設定 -->
+                <div class="space-y-3 text-xs">
+                    <div>
+                        <label class="text-slate-300 font-semibold block mb-1">1. 為你的菌命名</label>
+                        <input id="c1-microbe-name" type="text" maxlength="10" value="" placeholder="幫它取個名字"
+                            class="w-full bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1.5 text-white outline-none focus:border-[#02aabb]">
+                    </div>
+
+                    <div>
+                        <label class="text-slate-300 font-semibold block mb-1.5">2. 選擇發光菌體色筆</label>
+                        <div class="flex flex-wrap gap-1.5" id="c1-color-palette">
+                            <button type="button" onclick="setC1BrushColor('#02aabb')" class="w-7 h-7 rounded-full bg-[#02aabb] ring-2 ring-white"></button>
+                            <button type="button" onclick="setC1BrushColor('#0badbe')" class="w-7 h-7 rounded-full bg-[#0badbe]"></button>
+                            <button type="button" onclick="setC1BrushColor('#d47b3b')" class="w-7 h-7 rounded-full bg-[#d47b3b]"></button>
+                            <button type="button" onclick="setC1BrushColor('#fbc8ab')" class="w-7 h-7 rounded-full bg-[#fbc8ab]"></button>
+                            <button type="button" onclick="setC1BrushColor('#d27430')" class="w-7 h-7 rounded-full bg-[#d27430]"></button>
+                            <button type="button" onclick="setC1BrushColor('#ffffff')" class="w-7 h-7 rounded-full bg-white"></button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-slate-300 font-semibold block mb-1">3. 筆刷粗細</label>
+                        <input id="c1-brush-size" type="range" min="4" max="22" value="10" class="w-full accent-[#02aabb]">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5 pt-1">
+                        <button type="button" onclick="presetC1MicrobeSample()" class="px-2 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold">
+                            ✨ 範本菌樣
+                        </button>
+                        <button type="button" onclick="clearC1DrawPad()" class="px-2 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-900/60 text-slate-200 border border-slate-700 font-semibold">
+                            🗑️ 清空重畫
+                        </button>
+                    </div>
+
+                    <button type="button" onclick="launchC1MicrobeToC2()"
+                        class="w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-[#02aabb] to-emerald-500 hover:brightness-110 text-white font-black text-xs shadow-lg transition">
+                        🚀 投入 C2 加入 PK 戰場！
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- A7-2 節氣壓克力疊影拼圖 × 數位掃描台人格測驗彈窗 -->
+    <div id="a72-puzzle-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md hidden items-center justify-center p-4 z-50">
+        <div class="bg-slate-900 border border-[#fbc8ab]/60 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+            <div class="flex items-start justify-between border-b border-slate-800 pb-3">
+                <div>
+                    <div class="text-xs font-bold tracking-widest text-[#fbc8ab]">A7-2 數位互動裝置 × 壓克力光學疊影拼圖台</div>
+                    <h2 class="text-lg font-black text-white mt-0.5">🧩 任選 4 張「二十四節氣抽象圖卡」交疊拼圖 → 掃描台解析發酵人格！</h2>
+                </div>
+                <button onclick="closeA72PuzzleModal()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white text-xs font-bold transition">
+                    關閉 ✕
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-[1.15fr_1fr] gap-5 items-start">
+                <!-- 左側：二十四節氣共 24 張抽象符號壓克力圖卡挑選區 -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-bold text-amber-300">1. 點選 4 張半透明壓克力圖卡（依序交疊）</span>
+                        <span id="a72-selected-count" class="font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#a6573b]/40 text-[#fbc8ab] border border-[#a6573b]">已選 0 / 4 張</span>
+                    </div>
+                    <div id="a72-card-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-[360px] overflow-y-auto pr-1">
+                        <!-- 由 JS 動態生成 24 張節氣代表物壓克力圖卡 -->
+                    </div>
+                </div>
+
+                <!-- 右側：數位光學掃描台即時疊影預覽與人格分析報告 -->
+                <div class="bg-slate-950/90 border border-[#02aabb]/50 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-[#96dce3]">2. 光學掃描台・四層交疊預覽</span>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="randomPickA72Cards()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-amber-300 font-semibold border border-slate-700">
+                                🎲 隨機抽4張
+                            </button>
+                            <button type="button" onclick="resetA72Puzzle()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-900/60 text-[11px] text-slate-300 font-semibold border border-slate-700">
+                                清空重選
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 壓克力疊影發光掃描盤 -->
+                    <div class="relative mx-auto w-56 h-56 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 border-2 border-dashed border-[#02aabb]/60 flex items-center justify-center overflow-hidden shadow-inner">
+                        <canvas id="a72-stack-canvas" width="240" height="240" class="w-full h-full"></canvas>
+                        <div id="a72-scan-beam" class="hidden absolute inset-x-0 h-1.5 bg-gradient-to-r from-transparent via-[#02aabb] to-transparent shadow-[0_0_16px_#02aabb] animate-bounce"></div>
+                    </div>
+
+                    <!-- 疊加圖層順序標籤列 -->
+                    <div id="a72-layer-pills" class="flex flex-wrap justify-center gap-1 min-h-[24px] text-[10px]">
+                        <span class="text-slate-500">請從左側點選 4 張壓克力圖卡放入掃描台</span>
+                    </div>
+
+                    <button id="a72-scan-btn" type="button" onclick="scanA72AcrylicPuzzle()" disabled
+                        class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#d27430] to-[#02aabb] disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 text-white font-black text-xs shadow-lg transition">
+                        🔬 放入掃描台・開始光學人格分析！
+                    </button>
+
+                    <!-- 分析結果卡片 -->
+                    <div id="a72-result-box" class="hidden bg-slate-900 border border-amber-400/50 rounded-xl p-3.5 space-y-2 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">節氣靈魂光譜解析完成</span>
+                            <span id="a72-res-element" class="text-[11px] font-bold text-[#96dce3]"></span>
+                        </div>
+                        <div id="a72-res-persona" class="text-base font-black text-[#fbc8ab]"></div>
+                        <p id="a72-res-trait" class="text-slate-300 leading-relaxed"></p>
+                        <!-- 玩家圖卡轉換為角色攻擊／輔助能力區 -->
+                        <div class="pt-2 border-t border-slate-800 space-y-1.5">
+                            <div class="text-[11px] font-black text-cyan-300 flex items-center justify-between">
+                                <span>⚔️ 角色能力覺醒（已轉換為菌戰士技能）</span>
+                                <span class="text-[10px] text-amber-300 font-normal">可帶入 C2 PK 戰場施放</span>
+                            </div>
+                            <div id="a72-res-skills" class="grid grid-cols-2 gap-1.5"></div>
+                        </div>
+                        <div class="pt-2 border-t border-slate-800 space-y-1">
+                            <div class="text-emerald-300 font-bold" id="a72-res-veggie"></div>
+                            <div class="text-amber-300 font-bold" id="a72-res-ferment"></div>
+                            <p class="text-[11px] text-slate-400" id="a72-res-pairing"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="visit-hud">
+        <button id="visit-exit" onclick="toggleVisitorMode()">離開展場 (Esc)</button>
+        <div id="visit-caption" hidden><b></b><p></p></div>
+        <div id="visit-pad">
+            <button data-walk="ArrowUp">↑</button>
+            <button data-walk="ArrowLeft">←</button>
+            <button data-walk="ArrowDown">↓</button>
+            <button data-walk="ArrowRight">→</button>
+        </div>
+    </div>
+    <script src="js/base/floorplan.js"></script>
+    <script src="js/base/theme.js"></script>
+    <script src="js/base/illustrations.js"></script>
+    <script src="js/base/scene.js"></script>
+    <script src="js/base/building.js"></script>
+    <script src="js/base/lighting.js"></script>
+    <script src="js/base/zones.js"></script>
+    <script src="js/base/core.js"></script>
+    <script src="js/base/player.js"></script>
+    <script src="js/base/shared-props.js"></script>
+    <script src="js/base/solar-terms.js"></script>
+    <script src="js/exhibits/a6-1-main-wall.js"></script>
+    <script src="js/exhibits/a5-a7-produce.js"></script>
+    <script src="js/exhibits/a7-1-postcard.js"></script>
+    <script src="js/exhibits/a3-photos.js"></script>
+    <script src="js/exhibits/a1-solar-cabinet.js"></script>
+    <script src="js/exhibits/a2-harvest-game.js"></script>
+    <script src="js/exhibits/a6-2-weather.js"></script>
+    <script src="js/exhibits/a7-2-puzzle.js"></script>
+    <script src="js/exhibits/ab1-1-facade.js"></script>
+    <script src="js/exhibits/ab1-2-stove-game.js"></script>
+    <script src="js/exhibits/b3-microbes.js"></script>
+    <script src="js/exhibits/b-making-walls.js"></script>
+    <script src="js/exhibits/c-taiwan-ferments.js"></script>
+    <script src="js/exhibits/b-round-table.js"></script>
+    <script src="js/exhibits/b2-radish-game.js"></script>
+    <script src="js/exhibits/c2-battle.js"></script>
+    <script src="js/exhibits/c4-1-magnifier.js"></script>
+    <script src="js/exhibits/c4-2-old-home.js"></script>
+    <script src="js/exhibits/c-long-table.js"></script>
+    <script src="js/exhibits/c1-sketch.js"></script>
+    <script src="js/exhibits/c6-world-map.js"></script>
+    <script src="js/exhibits/d-kanni-shop.js"></script>
+    <script src="js/exhibits/stamp-stations.js"></script>
+    <script src="js/exhibits/games-hub.js"></script>
+    <script src="js/base/visitor.js"></script>
+    <script src="js/base/ceiling.js"></script>
+    <script src="js/base/ui.js"></script>
+    <script src="js/base/main.js"></script>
+</body>
+</html>
