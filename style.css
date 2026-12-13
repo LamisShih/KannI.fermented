@@ -1,0 +1,78 @@
+    body {
+        margin: 0;
+        overflow: hidden;
+        font-family: 'Inter', 'Noto Sans TC', sans-serif;
+        background-color: #1b1d1e;
+        user-select: none;
+    }
+    #canvas-container {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+    }
+    /* 自訂細緻捲軸 */
+    ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+        background: rgba(27, 29, 30, 0.3);
+    }
+    ::-webkit-scrollbar-thumb {
+        background: rgba(166, 87, 59, 0.75);
+        border-radius: 9999px;
+    }
+    /* 左側工具欄整組向畫面左緣滑出收合，僅露出右側小三角 */
+    #left-drawer-wrapper {
+        transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #left-drawer-wrapper.collapsed {
+        transform: translateX(-100%);
+    }
+
+/* 參觀者視角 */
+#visit-hud { display: none; }
+body.visiting #visit-hud { display: block; }
+body.visiting header, body.visiting aside, body.visiting #left-drawer-wrapper, body.visiting #canvas-container ~ .fixed.bottom-3 { display: none !important; }
+#visit-exit { position: fixed; top: 14px; right: 14px; z-index: 30; padding: 8px 14px; border-radius: 10px; background: rgba(45, 49, 49,.85); color: #fbc8ab; font-size: 13px; }
+#visit-caption { position: fixed; left: 16px; bottom: 16px; z-index: 30; max-width: 420px; padding: 14px 18px; background: rgba(254, 238, 229,.95); color: #343839; border-left: 6px solid #a6573b; font-size: 13px; line-height: 1.7; }
+#visit-caption b { font-size: 16px; }
+#visit-pad { position: fixed; right: 16px; bottom: 16px; z-index: 30; display: grid; grid-template-columns: repeat(3, 46px); gap: 6px; touch-action: none; }
+#visit-pad button { height: 46px; border-radius: 10px; background: rgba(45, 49, 49,.8); color: #fff; user-select: none; }
+#visit-pad [data-walk="ArrowUp"] { grid-column: 2; }
+#visit-pad [data-walk="ArrowLeft"] { grid-column: 1; }
+
+/* 角色卡、明信片、彈窗 */
+#player-card { position: fixed; right: 12px; top: 84px; z-index: 30; width: 170px; padding: 8px; border-radius: 12px; background: rgba(247,241,236,.96); color: #33393a; font-size: 12px; cursor: pointer; }
+#player-card .who { padding: 4px 8px; border-radius: 8px; color: #fff; font-weight: 700; text-align: center; }
+#player-card li { display: flex; justify-content: space-between; padding: 2px 4px; border-bottom: 1px dashed #c8cbcc; }
+#player-card .row { display: flex; gap: 4px; margin-top: 6px; }
+#player-card .row button { flex: 1; padding: 4px 0; border-radius: 6px; background: #a6573b; color: #fff; }
+#player-card.closed ul, #player-card.closed .row { display: none; }
+#postcard-btn { position: fixed; right: 190px; top: 84px; z-index: 30; padding: 8px 12px; border-radius: 10px; background: #d27430; color: #fff; font-size: 12px; font-weight: 700; }
+body.visiting #player-card, body.visiting #postcard-btn { top: 56px; }
+.kn-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(31,36,37,.7); }
+.kn-box { width: min(380px, 100%); max-height: 90vh; overflow: auto; padding: 20px; border-radius: 24px; border: 6px solid #33393a; background: #fef6f1; color: #33393a; text-align: center; font-size: 14px; }
+.kn-box h3 { font-size: 20px; font-weight: 800; margin: 8px 0 12px; }
+.kn-box canvas { width: 100%; height: auto; border: 1px solid #c8cbcc; }
+.kn-box button { display: inline-block; margin: 4px; padding: 10px 14px; border-radius: 10px; background: #02aabb; color: #fff; }
+.kn-box button.ghost { background: #6f797b; }
+.kn-box button:disabled { opacity: .35; }
+.kn-scan { position: relative; height: 120px; border: 3px dashed #6f797b; border-radius: 12px; overflow: hidden; }
+.kn-scan i { position: absolute; left: 0; right: 0; height: 6px; background: #02aabb; box-shadow: 0 0 16px #02aabb; animation: kn-scan .9s ease-in-out infinite alternate; }
+@keyframes kn-scan { from { top: 0 } to { top: 114px } }
+
+/* 遊戲控制列 */
+#game-bar { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 55; width: min(460px, calc(100% - 24px)); padding: 10px 14px; border-radius: 14px; border: 3px solid #02aabb; background: rgba(254,246,241,.97); color: #33393a; text-align: center; font-size: 13px; }
+#game-bar strong { font-size: 15px; margin-right: 8px; }
+#game-bar em { font-style: normal; font-size: 11px; color: #fff; padding: 2px 8px; border-radius: 8px; }
+#game-bar p { margin: 6px 0; }
+#game-bar .meter { display: flex; justify-content: center; gap: 24px; margin: 4px 0; font-size: 18px; font-weight: 800; }
+#game-bar button { margin: 3px; padding: 7px 14px; border-radius: 9px; background: #02aabb; color: #fff; font-weight: 700; }
+#game-bar button.ghost { background: #6f797b; }
+body.gaming header { visibility: hidden; }
+body.gaming #player-card, body.gaming #postcard-btn { display: none; }
+body.gaming #a72-puzzle-modal, body.gaming #c1-sketch-modal { align-items: flex-start; padding-top: 140px; overflow-y: auto; }
+body.gaming #a72-puzzle-modal > div { max-height: calc(100vh - 156px); }
+body.visiting.gaming #visit-exit { top: auto; bottom: 190px; }
