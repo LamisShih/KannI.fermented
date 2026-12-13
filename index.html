@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>時光發酵所｜酵憶 KannI — 台灣發酵食文化特展 3D 策展模擬器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { theme: { extend: { colors: {"slate": {"50": "#f4f5f5", "100": "#e7e9e9", "200": "#d2d5d6", "300": "#b7bcbd", "400": "#959c9d", "500": "#6f797b", "600": "#61696b", "700": "#494f50", "800": "#333738", "900": "#242828", "950": "#161818"}, "gray": {"50": "#f4f5f5", "100": "#e7e9e9", "200": "#d2d5d6", "300": "#b7bcbd", "400": "#959c9d", "500": "#6f797b", "600": "#61696b", "700": "#494f50", "800": "#333738", "900": "#242828", "950": "#161818"}, "stone": {"50": "#f4f5f5", "100": "#e7e9e9", "200": "#d2d5d6", "300": "#b7bcbd", "400": "#959c9d", "500": "#6f797b", "600": "#61696b", "700": "#494f50", "800": "#333738", "900": "#242828", "950": "#161818"}, "emerald": {"50": "#effafb", "100": "#dbf3f5", "200": "#bbe8ed", "300": "#92dbe2", "400": "#5ec9d4", "500": "#02aabb", "600": "#0eaebe", "700": "#028a97", "800": "#01606a", "900": "#01454c", "950": "#00292d"}, "green": {"50": "#effafb", "100": "#dbf3f5", "200": "#bbe8ed", "300": "#92dbe2", "400": "#5ec9d4", "500": "#02aabb", "600": "#0eaebe", "700": "#028a97", "800": "#01606a", "900": "#01454c", "950": "#00292d"}, "teal": {"50": "#effafb", "100": "#dbf3f5", "200": "#bbe8ed", "300": "#92dbe2", "400": "#5ec9d4", "500": "#02aabb", "600": "#0eaebe", "700": "#028a97", "800": "#01606a", "900": "#01454c", "950": "#00292d"}, "cyan": {"50": "#effafb", "100": "#dbf3f5", "200": "#bbe8ed", "300": "#92dbe2", "400": "#5ec9d4", "500": "#02aabb", "600": "#0eaebe", "700": "#028a97", "800": "#01606a", "900": "#01454c", "950": "#00292d"}, "sky": {"50": "#effafb", "100": "#dbf3f5", "200": "#bbe8ed", "300": "#92dbe2", "400": "#5ec9d4", "500": "#02aabb", "600": "#0eaebe", "700": "#028a97", "800": "#01606a", "900": "#01454c", "950": "#00292d"}, "blue": {"50": "#effafb", "100": "#dbf3f5", "200": "#bbe8ed", "300": "#92dbe2", "400": "#5ec9d4", "500": "#02aabb", "600": "#0eaebe", "700": "#028a97", "800": "#01606a", "900": "#01454c", "950": "#00292d"}, "amber": {"50": "#fbf4ee", "100": "#f7e6d9", "200": "#f0cfb8", "300": "#e6b38e", "400": "#db8e57", "500": "#d27430", "600": "#a65c26", "700": "#7d451c", "800": "#573014", "900": "#3e220e", "950": "#251509"}, "yellow": {"50": "#fef2ec", "100": "#fde2d3", "200": "#fbc9ac", "300": "#ddb097", "400": "#b6917c", "500": "#fbc8ab", "600": "#796153", "700": "#5b493e", "800": "#40332b", "900": "#2e241f", "950": "#1b1613"}, "orange": {"50": "#fbf4ee", "100": "#f7e6d9", "200": "#f0cfb8", "300": "#e6b38e", "400": "#db8e57", "500": "#d27430", "600": "#a65c26", "700": "#7d451c", "800": "#573014", "900": "#3e220e", "950": "#251509"}, "red": {"50": "#f9f3f1", "100": "#f1e4df", "200": "#e4ccc3", "300": "#d4aea0", "400": "#bf8773", "500": "#a6573b", "600": "#974f35", "700": "#713b28", "800": "#4f291c", "900": "#381e14", "950": "#22120c"}, "rose": {"50": "#f9f3f1", "100": "#f1e4df", "200": "#e4ccc3", "300": "#d4aea0", "400": "#bf8773", "500": "#a6573b", "600": "#974f35", "700": "#713b28", "800": "#4f291c", "900": "#381e14", "950": "#22120c"}, "purple": {"50": "#f9f3f1", "100": "#f1e4df", "200": "#e4ccc3", "300": "#d4aea0", "400": "#bf8773", "500": "#a6573b", "600": "#974f35", "700": "#713b28", "800": "#4f291c", "900": "#381e14", "950": "#22120c"}} } } };</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+    <!-- Three.js 與 OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="text-slate-100">
+
+    <!-- 3D 渲染畫布容器 -->
+    <div id="canvas-container"></div>
+
+    <!-- 頂部品牌標題與全景視角列 -->
+    <header class="fixed top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none z-20">
+        <!-- 品牌卡片 -->
+        <div class="bg-slate-900/90 backdrop-blur-md border border-[#a6573b]/60 rounded-2xl px-4 py-2.5 shadow-xl pointer-events-auto flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-[#a6573b] border border-[#fbc8ab]/50 flex items-center justify-center text-[#fef6f1] font-serif font-black text-lg shadow-inner">
+                酵
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="text-sm sm:text-base font-bold tracking-wide text-[#fef6f1]">時光發酵所</h1>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-[#d27430]/25 text-[#fbc8ab] border border-[#d27430]/40 font-medium">酵憶 KannI</span>
+                </div>
+                <p class="text-[11px] text-slate-300">台灣發酵食文化特展 ｜ 1:1 建築空間 (51.71m × 34.43m)</p>
+            </div>
+        </div>
+
+        <!-- 全局視角、發酵生命值、DM 與重新觀展按鈕群 -->
+        <div class="bg-slate-900/90 backdrop-blur-md border border-slate-700/80 rounded-2xl p-1.5 shadow-xl pointer-events-auto flex flex-wrap items-center gap-1.5">
+            <!-- 玩家發酵生命值 (HP) 狀態徽章 -->
+            <div id="header-hp-badge" onclick="startA2HarvestGame()" title="點擊前往 A2 拿起竹籃採收蔬菜，強化發酵生命值！"
+                class="cursor-pointer px-3 py-1.5 text-xs font-bold rounded-xl bg-emerald-950/90 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/50 flex items-center gap-1.5 transition shadow-sm">
+                <span>❤️ 發酵生命力</span>
+                <span id="header-hp-val" class="font-mono text-white bg-emerald-600/50 px-1.5 py-0.5 rounded">100 HP</span>
+                <span id="header-hp-title" class="text-[10px] text-amber-300 hidden sm:inline">初階芽菌</span>
+            </div>
+            <button onclick="toggleVisitorMode()" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-[#02aabb] text-white">走進展場</button>
+            <button onclick="setGlobalView('iso')" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#a6573b] hover:bg-[#d27430] text-white transition shadow-sm">
+                等角鳥瞰
+            </button>
+            <button onclick="setGlobalView('top')" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+                2D 平面俯視
+            </button>
+            <button id="dm-btn" onclick="openDM()" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#02aabb]/20 hover:bg-[#02aabb]/35 text-[#96dce3] border border-[#02aabb]/50 transition">
+                瀏覽 DM
+            </button>
+            <button onclick="restartVisit()" title="清除紀錄，從頭開始觀展" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-slate-800 hover:bg-rose-700 text-slate-200 transition">
+                🔄 重新觀展
+            </button>
+        </div>
+    </header>
+
+    <!-- 左下角：牆號／尺寸顯示開關與展件說明卡 -->
+    <aside class="fixed left-3 bottom-3 w-80 max-w-[calc(100vw-1.5rem)] flex flex-col items-start gap-2 pointer-events-none z-20">
+        <div class="bg-slate-900/92 backdrop-blur-md border border-slate-700/80 rounded-xl px-3 py-2 shadow-xl pointer-events-auto flex items-center gap-3 text-[11px] text-slate-300">
+            <span class="font-bold text-amber-300">顯示</span>
+            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="toggle-wall-ids" checked class="accent-amber-500 rounded"><span>牆號</span></label>
+            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="toggle-dims" class="accent-indigo-500 rounded"><span>尺寸</span></label>
+        </div>
+            <div id="exhibit-info-card" class="bg-slate-900/95 backdrop-blur-md border border-[#02aabb]/70 rounded-2xl p-3 shadow-xl pointer-events-auto space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#a6573b]/30 text-[#fbc8ab] border border-[#a6573b]/50" id="info-zone">導覽提示</span>
+                    <button onclick="resetExhibitInfo()" class="text-[10px] text-slate-400 hover:text-white px-1.5 py-0.5 rounded bg-slate-800">重置</button>
+                </div>
+                <div class="text-xs font-bold text-white" id="info-title">歡迎來到《時光發酵所》</div>
+                <p class="text-[11px] text-slate-300 leading-relaxed max-h-28 overflow-y-auto" id="info-desc">
+                    先到入口旁的 DM 架領取摺頁與集章明信片。點擊場內任意展品、節氣小門、菌種培養皿、聞味瓶或選物櫃，即可查看導覽故事並觸發互動效果。
+                </p>
+            </div>
+    </aside>
+
+    <!-- 右下角操作圖例 -->
+    <div class="fixed bottom-3 right-3 bg-slate-900/85 backdrop-blur-md border border-slate-700/70 rounded-2xl px-3.5 py-2.5 shadow-xl pointer-events-auto hidden md:block z-10 text-[11px] text-slate-300">
+        <div class="flex items-center gap-3">
+            <span><b class="text-[#fbc8ab]">左鍵點擊</b>：互動／導覽</span>
+            <span><b class="text-[#96dce3]">左鍵拖曳</b>：旋轉視角</span>
+            <span><b class="text-amber-300">右鍵拖曳</b>：平移</span>
+            <span><b class="text-emerald-300">滾輪</b>：縮放</span>
+        </div>
+    </div>
+
+    <!-- C1 數位繪畫牆：彩繪專屬菌並丟入對戰 -->
+    <div id="c1-sketch-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-slate-900 border border-[#02aabb]/70 rounded-3xl max-w-2xl w-full p-5 shadow-2xl space-y-4">
+            <div class="flex items-start justify-between border-b border-slate-800 pb-3">
+                <div>
+                    <div class="text-xs font-bold tracking-widest text-[#96dce3]">C1 互動數位繪畫牆 × C2 戰場即時連動</div>
+                    <h2 class="text-lg font-black text-white mt-0.5">🎨 畫出你的菌，丟入對戰！</h2>
+                </div>
+                <button onclick="closeC1SketchModal()" class="px-3 py-1 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white text-xs font-bold transition">
+                    關閉 ✕
+                </button>
+            </div>
+
+            <div class="grid sm:grid-cols-[1fr_200px] gap-4 items-start">
+                <!-- 繪圖畫布 -->
+                <div class="bg-slate-950 border-2 border-[#02aabb]/50 rounded-2xl p-2 flex flex-col items-center">
+                    <canvas id="c1-draw-pad" width="380" height="320" class="rounded-xl bg-[#161819] cursor-crosshair touch-none w-full h-auto"></canvas>
+                    <div class="text-[11px] text-slate-400 mt-1.5">在畫布上自由勾勒菌體外型、鞭毛與表情（同步投影於 C1 牆面）</div>
+                </div>
+
+                <!-- 畫筆工具與菌名設定 -->
+                <div class="space-y-3 text-xs">
+                    <div>
+                        <label class="text-slate-300 font-semibold block mb-1">1. 為你的菌命名</label>
+                        <input id="c1-microbe-name" type="text" maxlength="10" value="" placeholder="幫它取個名字"
+                            class="w-full bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1.5 text-white outline-none focus:border-[#02aabb]">
+                    </div>
+
+                    <div>
+                        <label class="text-slate-300 font-semibold block mb-1.5">2. 選擇色筆（最右邊可自選顏色）</label>
+                        <div class="flex flex-wrap gap-1.5" id="c1-color-palette">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-slate-300 font-semibold block mb-1">3. 筆刷粗細</label>
+                        <input id="c1-brush-size" type="range" min="4" max="40" value="10" class="w-full accent-[#02aabb]">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5 pt-1">
+                        <button type="button" onclick="presetC1MicrobeSample()" class="px-2 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold">
+                            ✨ 範本菌樣
+                        </button>
+                        <button type="button" onclick="clearC1DrawPad()" class="px-2 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-900/60 text-slate-200 border border-slate-700 font-semibold">
+                            🗑️ 清空重畫
+                        </button>
+                    </div>
+
+                    <button type="button" id="c1-eraser" onclick="toggleC1Eraser()" class="w-full px-2 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold">
+                        🧽 橡皮擦
+                    </button>
+
+                    <button type="button" onclick="launchC1MicrobeToC2()"
+                        class="w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-[#02aabb] to-emerald-500 hover:brightness-110 text-white font-black text-xs shadow-lg transition">
+                        🚀 丟入對戰
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- A7-2 節氣壓克力疊影拼圖 × 數位掃描台人格測驗彈窗 -->
+    <div id="a72-puzzle-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md hidden items-center justify-center p-4 z-50">
+        <div class="bg-slate-900 border border-[#fbc8ab]/60 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+            <div class="flex items-start justify-between border-b border-slate-800 pb-3">
+                <div>
+                    <div class="text-xs font-bold tracking-widest text-[#fbc8ab]">A7-2 數位互動裝置 × 壓克力光學疊影拼圖台</div>
+                    <h2 class="text-lg font-black text-white mt-0.5">🧩 任選 4 張「二十四節氣抽象圖卡」交疊拼圖 → 掃描台解析發酵人格！</h2>
+                </div>
+                <button onclick="closeA72PuzzleModal()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white text-xs font-bold transition">
+                    關閉 ✕
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-[1.15fr_1fr] gap-5 items-start">
+                <!-- 左側：二十四節氣共 24 張抽象符號壓克力圖卡挑選區 -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-bold text-amber-300">1. 點選 4 張半透明壓克力圖卡（依序交疊）</span>
+                        <span id="a72-selected-count" class="font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#a6573b]/40 text-[#fbc8ab] border border-[#a6573b]">已選 0 / 4 張</span>
+                    </div>
+                    <div id="a72-card-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-[360px] overflow-y-auto pr-1">
+                        <!-- 由 JS 動態生成 24 張節氣代表物壓克力圖卡 -->
+                    </div>
+                </div>
+
+                <!-- 右側：數位光學掃描台即時疊影預覽與人格分析報告 -->
+                <div class="bg-slate-950/90 border border-[#02aabb]/50 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-[#96dce3]">2. 光學掃描台・四層交疊預覽</span>
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="randomPickA72Cards()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-amber-300 font-semibold border border-slate-700">
+                                🎲 隨機抽4張
+                            </button>
+                            <button type="button" onclick="resetA72Puzzle()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-900/60 text-[11px] text-slate-300 font-semibold border border-slate-700">
+                                清空重選
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 壓克力疊影發光掃描盤 -->
+                    <div class="relative mx-auto w-56 h-56 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 border-2 border-dashed border-[#02aabb]/60 flex items-center justify-center overflow-hidden shadow-inner">
+                        <canvas id="a72-stack-canvas" width="240" height="240" class="w-full h-full"></canvas>
+                        <div id="a72-scan-beam" class="hidden absolute inset-x-0 h-1.5 bg-gradient-to-r from-transparent via-[#02aabb] to-transparent shadow-[0_0_16px_#02aabb] animate-bounce"></div>
+                    </div>
+
+                    <!-- 疊加圖層順序標籤列 -->
+                    <div id="a72-layer-pills" class="flex flex-wrap justify-center gap-1 min-h-[24px] text-[10px]">
+                        <span class="text-slate-500">請從左側點選 4 張壓克力圖卡放入掃描台</span>
+                    </div>
+
+                    <button id="a72-scan-btn" type="button" onclick="scanA72AcrylicPuzzle()" disabled
+                        class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#d27430] to-[#02aabb] disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 text-white font-black text-xs shadow-lg transition">
+                        🔬 放入掃描台・開始光學人格分析！
+                    </button>
+
+                    <!-- 分析結果卡片 -->
+                    <div id="a72-result-box" class="hidden bg-slate-900 border border-amber-400/50 rounded-xl p-3.5 space-y-2 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">節氣靈魂光譜解析完成</span>
+                            <span id="a72-res-element" class="text-[11px] font-bold text-[#96dce3]"></span>
+                        </div>
+                        <div id="a72-res-persona" class="text-base font-black text-[#fbc8ab]"></div>
+                        <p id="a72-res-trait" class="text-slate-300 leading-relaxed"></p>
+                        <!-- 玩家圖卡轉換為角色攻擊／輔助能力區 -->
+                        <div class="pt-2 border-t border-slate-800 space-y-1.5">
+                            <div class="text-[11px] font-black text-cyan-300 flex items-center justify-between">
+                                <span>⚔️ 角色能力覺醒（已轉換為菌戰士技能）</span>
+                                <span class="text-[10px] text-amber-300 font-normal">可帶入 C2 PK 戰場施放</span>
+                            </div>
+                            <div id="a72-res-skills" class="grid grid-cols-2 gap-1.5"></div>
+                        </div>
+                        <div class="pt-2 border-t border-slate-800 space-y-1">
+                            <div class="text-emerald-300 font-bold" id="a72-res-veggie"></div>
+                            <div class="text-amber-300 font-bold" id="a72-res-ferment"></div>
+                            <p class="text-[11px] text-slate-400" id="a72-res-pairing"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="visit-hud">
+        <button id="visit-exit" onclick="toggleVisitorMode()">離開展場 (Esc)</button>
+        <div id="visit-caption" hidden><b></b><p></p></div>
+        <div id="visit-pad">
+            <button data-walk="ArrowUp">↑</button>
+            <button data-walk="ArrowLeft">←</button>
+            <button data-walk="ArrowDown">↓</button>
+            <button data-walk="ArrowRight">→</button>
+        </div>
+    </div>
+    <script src="js/base/floorplan.js"></script>
+    <script src="js/base/theme.js"></script>
+    <script src="js/base/illustrations.js"></script>
+    <script src="js/base/scene.js"></script>
+    <script src="js/base/building.js"></script>
+    <script src="js/base/lighting.js"></script>
+    <script src="js/base/zones.js"></script>
+    <script src="js/base/core.js"></script>
+    <script src="js/base/player.js"></script>
+    <script src="js/base/shared-props.js"></script>
+    <script src="js/base/solar-terms.js"></script>
+    <script src="js/exhibits/a6-1-main-wall.js"></script>
+    <script src="js/exhibits/a5-a7-produce.js"></script>
+    <script src="js/exhibits/dm-art.js"></script>
+    <script src="js/exhibits/a7-1-postcard.js"></script>
+    <script src="js/exhibits/a3-photos.js"></script>
+    <script src="js/exhibits/a1-solar-cabinet.js"></script>
+    <script src="js/exhibits/a2-harvest-game.js"></script>
+    <script src="js/exhibits/a6-2-weather.js"></script>
+    <script src="js/exhibits/a7-2-puzzle.js"></script>
+    <script src="js/exhibits/ab1-1-facade.js"></script>
+    <script src="js/exhibits/ab1-2-stove-game.js"></script>
+    <script src="js/exhibits/b1-ice-shop.js"></script>
+    <script src="js/exhibits/b3-microbes.js"></script>
+    <script src="js/exhibits/b-making-walls.js"></script>
+    <script src="js/exhibits/c-taiwan-ferments.js"></script>
+    <script src="js/exhibits/b-round-table.js"></script>
+    <script src="js/exhibits/b2-radish-game.js"></script>
+    <script src="js/exhibits/c2-battle.js"></script>
+    <script src="js/exhibits/c4-1-magnifier.js"></script>
+    <script src="js/exhibits/c4-2-old-home.js"></script>
+    <script src="js/exhibits/c3-old-street.js"></script>
+    <script src="js/exhibits/c-long-table.js"></script>
+    <script src="js/exhibits/c1-sketch.js"></script>
+    <script src="js/exhibits/c6-world-map.js"></script>
+    <script src="js/exhibits/d-kanni-shop.js"></script>
+    <script src="js/exhibits/d-doll-art.js"></script>
+    <script src="js/exhibits/d-dolls.js"></script>
+    <script src="js/exhibits/d-cart.js"></script>
+    <script src="js/exhibits/stamp-art.js"></script>
+    <script src="js/exhibits/stamp-stations.js"></script>
+    <script src="js/exhibits/games-hub.js"></script>
+    <script src="js/exhibits/dm.js"></script>
+    <script src="js/base/visitor.js"></script>
+    <script src="js/base/ceiling.js"></script>
+    <script src="js/base/ui.js"></script>
+    <script src="js/base/main.js"></script>
+</body>
+</html>
